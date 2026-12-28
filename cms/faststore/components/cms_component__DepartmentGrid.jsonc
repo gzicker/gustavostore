@@ -1,0 +1,104 @@
+{
+  "$extends": [
+    "#/$defs/base-component"
+  ],
+  "$componentKey": "DepartmentGrid",
+  "$componentTitle": "Department Grid",
+  "title": "Department Grid",
+  "description": "Departments with a photo and category links",
+  "type": "object",
+  "required": [
+    "title",
+    "departments"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "Title"
+    },
+    "departments": {
+      "type": "array",
+      "title": "Departments",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "title": "Department",
+        "required": [
+          "name",
+          "url",
+          "image"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "url": {
+            "type": "string",
+            "title": "URL"
+          },
+          "tone": {
+            "type": "string",
+            "title": "Department color",
+            "enum": [
+              "fashion",
+              "home",
+              "grocery",
+              "business"
+            ],
+            "enumNames": [
+              "Fashion",
+              "Home",
+              "Grocery",
+              "Business"
+            ],
+            "default": "home"
+          },
+          "image": {
+            "type": "object",
+            "title": "Image",
+            "required": [
+              "src",
+              "alt"
+            ],
+            "properties": {
+              "src": {
+                "type": "string",
+                "title": "Image",
+                "widget": {
+                  "ui:widget": "media-gallery"
+                }
+              },
+              "alt": {
+                "type": "string",
+                "title": "Alternative text"
+              }
+            }
+          },
+          "links": {
+            "type": "array",
+            "title": "Category links",
+            "items": {
+              "type": "object",
+              "title": "Link",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "title": "Text"
+                },
+                "url": {
+                  "type": "string",
+                  "title": "URL"
+                }
+              },
+              "required": [
+                "text",
+                "url"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

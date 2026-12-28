@@ -1,0 +1,112 @@
+{
+  "$extends": [
+    "#/$defs/base-component"
+  ],
+  "$componentKey": "StoreHero",
+  "$componentTitle": "Store Hero",
+  "title": "Store Hero",
+  "description": "Headline next to product photos on a department color",
+  "type": "object",
+  "required": [
+    "title"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "Title"
+    },
+    "subtitle": {
+      "type": "string",
+      "title": "Subtitle"
+    },
+    "link": {
+      "type": "object",
+      "title": "Main link",
+      "properties": {
+        "text": {
+          "type": "string",
+          "title": "Text"
+        },
+        "url": {
+          "type": "string",
+          "title": "URL"
+        }
+      }
+    },
+    "secondaryLink": {
+      "type": "object",
+      "title": "Secondary link",
+      "properties": {
+        "text": {
+          "type": "string",
+          "title": "Text"
+        },
+        "url": {
+          "type": "string",
+          "title": "URL"
+        }
+      }
+    },
+    "tone": {
+      "type": "string",
+      "title": "Department color",
+      "enum": [
+        "fashion",
+        "home",
+        "grocery",
+        "business"
+      ],
+      "enumNames": [
+        "Fashion",
+        "Home",
+        "Grocery",
+        "Business"
+      ],
+      "default": "home"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "enum": [
+        "large",
+        "compact"
+      ],
+      "default": "large"
+    },
+    "imageSide": {
+      "type": "string",
+      "title": "Image side",
+      "enum": [
+        "left",
+        "right"
+      ],
+      "default": "right"
+    },
+    "images": {
+      "type": "array",
+      "title": "Images (up to 3)",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "title": "Image",
+        "required": [
+          "src",
+          "alt"
+        ],
+        "properties": {
+          "src": {
+            "type": "string",
+            "title": "Image",
+            "widget": {
+              "ui:widget": "media-gallery"
+            }
+          },
+          "alt": {
+            "type": "string",
+            "title": "Alternative text"
+          }
+        }
+      }
+    }
+  }
+}
