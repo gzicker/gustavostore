@@ -40,7 +40,7 @@ module.exports = {
     person: null,
   },
 
-  // Two stores, one project: "/" = policy 1 (USD, en-US), "/pt-BR" = policy 2 (BRL).
+  // One project: "/" (en-US) and "/es-ES" = policy 1 (USD), "/pt-BR" = policy 2 (BRL).
   // Locales, currencies and sales channels come from the account bindings
   // (Admin > /admin/binding) when the CLI runs generate-i18n.
   localization: {

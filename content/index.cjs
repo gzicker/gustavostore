@@ -1,10 +1,11 @@
 // CMS content for both stores. Same shape as Content Platform entries, so it can be published as is.
-// en-US = policy 1 (USD), pt-BR = policy 2 (BRL).
+// en-US and es-ES = policy 1 (USD), pt-BR = policy 2 (BRL). Spanish copy lives in es.cjs.
+const ES = require('./es.cjs')
+const spanish = (v) => typeof v === 'string' ? ES[v] ?? v : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, spanish(x)])) : v
 const cdn = (id, file) => `https://gustavostore.vtexassets.com/arquivos/ids/${id}/${file}.jpg`
 
 module.exports.entries = (locale) => {
-  const pt = locale === 'pt-BR'
-  const t = (en, br) => (pt ? br : en)
+  const t = (en, br) => (locale === 'pt-BR' ? br : locale === 'es-ES' ? spanish(en) : en)
   const img = (id, file, en, br) => ({ src: cdn(id, file), alt: t(en, br) })
   const link = (en, br, url) => ({ text: t(en, br), url })
   const section = (key, data) => ({ $componentKey: key, ...data })

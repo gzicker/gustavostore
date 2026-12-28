@@ -5,7 +5,7 @@ type Binding = { url: string }
 /**
  * The account bindings live on gustavostore.myvtex.com, so FastStore would send
  * the store switcher and canonical URLs there. Points them at the storefront host,
- * keeping each binding's path ("/" and "/pt-BR").
+ * keeping each binding's path ("/", "/es-ES", "/pt-BR").
  */
 export function setupStoreHost() {
   const origin =
