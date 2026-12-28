@@ -1,3 +1,5 @@
+import specValues from './specValues.json'
+
 /**
  * FastStore ships some labels in English only, with no CMS field or prop to change
  * them ("Subtotal (2 products)", "Up to 3 business days", aria-labels, facet names).
@@ -67,6 +69,12 @@ export function translateLabel(text: string, lang: Lang): string {
   const i = COLUMN[lang]
   if (Object.hasOwn(LABELS, text)) return LABELS[text][i]
 
+  // Search machine-translates colours, sizes and packs ("Navy" as "Marinha")
+  const values: Record<string, string> = specValues[lang]
+  if (Object.hasOwn(values, text)) return values[text]
+  const spec = /^((?:Cor|Color|Tamanho|Tamaño|Talla|Embalagem|Presentación|Material): )(.+)$/.exec(text)
+  if (spec && Object.hasOwn(values, spec[2])) return spec[1] + values[spec[2]]
+
   const pick = (pt: string, es: string) => (i ? es : pt)
 
   return text
@@ -78,21 +86,28 @@ export function translateLabel(text: string, lang: Lang): string {
     .replace(/^Go to page (\d+) from .+$/, (_, n) => `${pick('Ir para a página', 'Ir a la página')} ${n}`)
 }
 
+// What was written here, so the observer never translates a translation
+const written = new WeakMap<Node, string>()
+
 const SKIP = 'script,style,noscript,textarea,input'
 
 function translateTree(root: Node, lang: Lang) {
   const text = (node: Node) => {
     const raw = node.nodeValue ?? ''
     const label = raw.trim()
-    if (!label || node.parentElement?.closest(SKIP)) return
+    if (!label || written.get(node) === label || node.parentElement?.closest(SKIP)) return
     const translated = translateLabel(label, lang)
-    if (translated !== label) node.nodeValue = raw.replace(label, () => translated)
+    if (translated === label) return
+    written.set(node, translated)
+    node.nodeValue = raw.replace(label, () => translated)
   }
   const attribute = (el: Element) => {
     const label = el.getAttribute('aria-label')
-    if (!label) return
+    if (!label || written.get(el) === label) return
     const translated = translateLabel(label, lang)
-    if (translated !== label) el.setAttribute('aria-label', translated)
+    if (translated === label) return
+    written.set(el, translated)
+    el.setAttribute('aria-label', translated)
   }
 
   if (root.nodeType === Node.TEXT_NODE) return text(root)
