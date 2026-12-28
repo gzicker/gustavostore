@@ -19,6 +19,7 @@ const LABELS: Record<string, [string, string]> = {
   'Free': ['Grátis', 'Gratis'],
   'Apply': ['Aplicar', 'Aplicar'],
   'Clear Field': ['Limpar campo', 'Borrar campo'],
+  'Standard delivery': ['Entrega padrão', 'Entrega estándar'],
   'Today': ['Hoje', 'Hoy'],
   'Now': ['Agora', 'Ahora'],
   'Close': ['Fechar', 'Cerrar'],
@@ -60,6 +61,7 @@ const UNITS: Record<string, [string, string]> = {
 export function translateLabel(text: string, lang: Lang): string {
   const facet = /^(?:Category|Categoria|Categoría) ([12])$/.exec(text)
   if (facet) return FACETS[facet[1]][lang]
+  if (/^pickup \(.+\)$/.test(text)) return { en: 'Store pickup', pt: 'Retirada na loja', es: 'Recogida en tienda' }[lang]
   if (lang === 'en') return text === 'Incentives List undefined' ? 'Store benefits' : text
 
   const i = COLUMN[lang]
