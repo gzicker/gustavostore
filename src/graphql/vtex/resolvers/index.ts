@@ -1,3 +1,8 @@
+import { GraphqlVtexSchema } from '@faststore/api'
+import type { GraphQLFieldResolver } from 'graphql'
+
+import { spanishTerm } from '../spanishSearch'
+
 /**
  * The sessions API of this account accepts `sc=2` but answers with the store
  * data of sales channel 1, so the BR store would show BRL amounts as "US$".
@@ -39,8 +44,29 @@ type ShippingContext = {
   }
 }
 
+type SearchQueryArgs = {
+  term?: string | null
+  selectedFacets?: Array<{ key: string; value: string }> | null
+}
+
+let nativeSearch: GraphQLFieldResolver<unknown, unknown> | undefined
+
 const resolvers = {
   Query: {
+    /** Native search, with Spanish words resolved first. See spanishSearch.ts */
+    search: ((root, args: SearchQueryArgs, ctx, info) => {
+      nativeSearch ??= GraphqlVtexSchema().getQueryType()?.getFields().search.resolve
+      const spanish = args.selectedFacets?.some(
+        ({ key, value }) => key === 'locale' && value === 'es-ES'
+      )
+
+      return nativeSearch?.(
+        root,
+        spanish && args.term ? { ...args, term: spanishTerm(args.term) } : args,
+        ctx,
+        info
+      )
+    }) as GraphQLFieldResolver<unknown, unknown, SearchQueryArgs>,
     /**
      * The shipping query does not carry the store, so FastStore simulates it on
      * the default sales channel and the BR store gets no delivery options.
