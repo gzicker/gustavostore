@@ -496,5 +496,17 @@
     }
   }
 
+  // The arrows sit outside the shelf by default and cause sideways scroll up to ~1460px
+  [data-fs-carousel] [data-fs-carousel-controls] { width: 100%; }
+
+  // Header and shelves on the same margins as the page content
+  @include u.media(">=notebook") {
+    [data-fs-navbar-row] { max-width: min(var(--fs-grid-max-width), 100% - 2 * var(--fs-grid-padding)); }
+  }
+
+  @include u.media(">notebook") {
+    [data-fs-product-shelf] { max-width: min(var(--fs-grid-max-width), 100% - 2 * var(--fs-grid-padding)); }
+  }
+
   .section-banner + .section-newsletter { background-color: var(--fs-color-neutral-bkg); }
 }
