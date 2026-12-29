@@ -63,6 +63,11 @@ module.exports = {
   loginUrl: "https://gustavostore.myvtex.com/api/io/login",
   accountUrl: "https://gustavostore.myvtex.com/api/io/account",
 
+  // GA4 property "The Store (gustavostore)"; tags come from ../analytics/build_gtm.py
+  analytics: {
+    gtmContainerId: "GTM-TPM663XL",
+  },
+
   previewRedirects: {
     home: "/",
     plp: "/fashion",

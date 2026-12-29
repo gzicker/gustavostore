@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type MouseEvent } from 'react'
 
 import {
   Image_unstable as Image,
@@ -8,6 +8,7 @@ import {
   useSession_unstable as useSession,
   type CartItem,
 } from '@faststore/core/experimental'
+import storeConfig from 'discovery.config'
 import { sendAnalyticsEvent, type CurrencyCode } from '@faststore/sdk'
 import {
   Button,
@@ -24,6 +25,7 @@ import {
   useUI,
 } from '@faststore/ui'
 
+import { withAnalyticsVisit } from '../../sdk/analyticsHandoff'
 import { countUnits, partName, setLineQuantity, useCartLines, type CartLine } from './cartLines'
 import styles from './cart-sidebar.module.scss'
 
@@ -121,7 +123,7 @@ function Line({ line }: { line: CartLine }) {
  */
 function CartSidebar({ title, alert, emptyCart, checkoutButton }: Props) {
   const lines = useCartLines()
-  const { isValidating, subTotal, total } = useCart()
+  const { id: cartId, isValidating, subTotal, total } = useCart()
   const checkoutProps = useCheckoutButton()
   const { cart: isOpen, closeCart } = useUI()
   const { fadeOut } = useFadeEffect()
@@ -147,6 +149,15 @@ function CartSidebar({ title, alert, emptyCart, checkoutButton }: Props) {
   }, [isOpen, currency, total])
 
   if (!isOpen) return null
+
+  // Same address as the core button, plus the GA4 visit
+  const goToCheckout = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    if (isValidating) return
+    window.location.href = withAnalyticsVisit(
+      cartId ? `${storeConfig.checkoutUrl}?orderFormId=${cartId}` : storeConfig.checkoutUrl
+    )
+  }
 
   return (
     <UICartSidebar
@@ -196,6 +207,7 @@ function CartSidebar({ title, alert, emptyCart, checkoutButton }: Props) {
               }
               iconPosition="right"
               {...checkoutProps}
+              onClick={goToCheckout}
             >
               {isValidating ? checkoutButton.loadingLabel : checkoutButton.label}
             </Button>
