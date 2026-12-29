@@ -22,6 +22,8 @@ module.exports = {
     environment: "vtexcommercestable",
     hideUnavailableItems: true,
     incrementAddress: false,
+    // Two units of a SKU assembled in different ways are two cart lines
+    preserveCartLines: true,
   },
 
   // Default session

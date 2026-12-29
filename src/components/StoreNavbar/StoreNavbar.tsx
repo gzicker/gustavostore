@@ -1,18 +1,31 @@
-import { useEffect, type ComponentProps } from 'react'
+import { Children, isValidElement, useEffect, type ComponentProps, type ReactNode } from 'react'
 
 import { NavbarSection, getOverriddenSection } from '@faststore/core'
 import { NavbarButtons, NavbarSliderFooter } from '@faststore/ui'
 
 import { watchFixedLabels } from '../../sdk/fixedLabels'
+import CartToggle from '../CartSidebar/CartToggle'
 import StoreSwitcher from '../StoreSwitcher/StoreSwitcher'
 import DepartmentMenu from './DepartmentMenu'
 import { MenuProvider, type MenuDepartment } from './MenuContext'
+
+type CartToggleProps = ComponentProps<typeof CartToggle>
+
+/** The cart button is the only child with an icon and its text; core has no slot for it. */
+const withStoreCart = (child: ReactNode) =>
+  isValidElement<CartToggleProps>(child) &&
+  typeof child.props.icon === 'string' &&
+  typeof child.props.alt === 'string' ? (
+    <CartToggle {...child.props} />
+  ) : (
+    child
+  )
 
 function ButtonsWithSwitcher({ children, ...props }: ComponentProps<typeof NavbarButtons>) {
   return (
     <NavbarButtons {...props}>
       <StoreSwitcher />
-      {children}
+      {Children.map(children, withStoreCart)}
     </NavbarButtons>
   )
 }

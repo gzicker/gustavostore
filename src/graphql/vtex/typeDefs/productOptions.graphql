@@ -1,0 +1,68 @@
+type ProductOptionChoice {
+  id: String!
+  name: String!
+  image: String
+  price: Float!
+  seller: String!
+  minQuantity: Int!
+  maxQuantity: Int!
+  initialQuantity: Int!
+  available: Boolean!
+}
+
+type ProductOptionField {
+  name: String!
+  "0 = no limit"
+  maxLength: Int!
+  "Empty = free text"
+  values: [String!]!
+}
+
+"""
+An assembly option (`choices`: products added to the item) or an attachment
+(`fields`: information written on the item).
+"""
+type ProductOptionGroup {
+  id: String!
+  label: String!
+  required: Boolean!
+  minQuantity: Int!
+  maxQuantity: Int!
+  choices: [ProductOptionChoice!]!
+  fields: [ProductOptionField!]!
+}
+
+extend type StoreProduct {
+  optionGroups: [ProductOptionGroup!]!
+}
+
+input ConfiguredChoiceInput {
+  id: String!
+  quantity: Int!
+}
+
+input ConfiguredFieldInput {
+  name: String!
+  value: String!
+}
+
+input ConfiguredGroupInput {
+  id: String!
+  choices: [ConfiguredChoiceInput!]!
+  fields: [ConfiguredFieldInput!]!
+}
+
+input ConfiguredItemInput {
+  sku: String!
+  seller: String!
+  quantity: Int!
+  groups: [ConfiguredGroupInput!]!
+}
+
+type ConfiguredItemResult {
+  orderNumber: String!
+}
+
+extend type Mutation {
+  addConfiguredItem(item: ConfiguredItemInput!, session: IStoreSession!): ConfiguredItemResult!
+}
