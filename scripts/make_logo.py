@@ -1,4 +1,4 @@
-"""Draws the Gustavo Store logo files in public/. Text is outlined, so no font is needed at runtime."""
+"""Draws the The Store logo files in public/. Text is outlined, so no font is needed at runtime."""
 from fontTools.ttLib import TTCollection
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -20,7 +20,7 @@ def mark(x,y,s,c):
       +q(f"M{X} {Y+h+g/2}h{a}v{a}a{a} {a} 0 0 1 -{a} -{a}z",c[2])+q(f"M{X+h+g/2} {Y+h+g/2}h{a}v{a}h-{a}z",c[3]))
 C=["#E4572E","#F2B134","#2E8B57","#2B59C3"]
 def save(n,ink):
-    t,w=text("gustavo store",48,29,27,-.5)
-    (OUT/n).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w+1:.0f} 40" role="img" aria-label="Gustavo Store">{mark(0,2,36,C)}<path fill="{ink}" d="{t}"/></svg>')
+    t,w=text("The Store",48,29,27,-.5)
+    (OUT/n).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w+1:.0f} 40" role="img" aria-label="The Store">{mark(0,2,36,C)}<path fill="{ink}" d="{t}"/></svg>')
 save("logo.svg","#17191F"); save("logo-light.svg","#FFFFFF")
 (OUT/"favicon.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">{mark(2,2,36,C)}</svg>')

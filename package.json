@@ -1,7 +1,7 @@
 {
   "name": "gustavostore",
   "version": "0.1.0",
-  "description": "Gustavo Store: demo department store on FastStore",
+  "description": "The Store: demo department store on FastStore",
   "private": true,
   "scripts": {
     "dev": "faststore dev",

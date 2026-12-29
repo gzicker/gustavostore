@@ -10,7 +10,7 @@ No products available for %s. | No hay productos disponibles para %s.
 Apply | Aplicar
 Try a different ZIP code. | Prueba con otro código postal.
 Loading… | Cargando…
-Gustavo Store home | Página de inicio de Gustavo Store
+The Store home | Página de inicio de The Store
 Search products and brands | Busca productos y marcas
 Search | Buscar
 Close search | Cerrar búsqueda
@@ -140,4 +140,4 @@ The quantity must be between '%{min}' and '%{max}'. | La cantidad debe estar ent
 People also viewed | Otros también vieron
 Taking you to sign in | Te llevamos al inicio de sesión
 `.trim().split('\n').map((line) => line.split(' | ')))
-module.exports['%s | Search | Gustavo Store'] = '%s | Búsqueda | Gustavo Store'
+module.exports['%s | Search | The Store'] = '%s | Búsqueda | The Store'

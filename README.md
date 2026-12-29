@@ -1,4 +1,4 @@
-# Gustavo Store
+# The Store
 
 Demo department store (fashion, home, grocery, business) on VTEX FastStore v4. Demo data only.
 

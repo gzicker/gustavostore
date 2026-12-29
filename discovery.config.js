@@ -3,10 +3,10 @@ module.exports = {
     type: 'CP',
   },
   seo: {
-    title: "Gustavo Store",
+    title: "The Store",
     description: "Fashion, home, grocery and business supplies in one department store.",
-    titleTemplate: "%s | Gustavo Store",
-    author: "Gustavo Store",
+    titleTemplate: "%s | The Store",
+    author: "The Store",
   },
 
   // Theming

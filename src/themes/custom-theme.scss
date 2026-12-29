@@ -141,9 +141,9 @@
     [data-fs-carousel-track-container] { position: relative; overflow: hidden; }
 
     [data-fs-navbar] {
-      --fs-navbar-logo-width                            : 168px;
+      --fs-navbar-logo-width                            : 130px;
 
-      @include u.media(">=notebook") { --fs-navbar-logo-width : 208px; }
+      @include u.media(">=notebook") { --fs-navbar-logo-width : 160px; }
 
       [data-fs-localization-button] [data-fs-button-wrapper],
       [data-fs-localization-button] [data-fs-button-wrapper] > span { display: flex; flex-wrap: nowrap; align-items: center; white-space: nowrap; }

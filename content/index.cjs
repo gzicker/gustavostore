@@ -9,7 +9,7 @@ module.exports.entries = (locale) => {
   const img = (id, file, en, br) => ({ src: cdn(id, file), alt: t(en, br) })
   const link = (en, br, url) => ({ text: t(en, br), url })
   const section = (key, data) => ({ $componentKey: key, ...data })
-  const suffix = t('%s | Gustavo Store', '%s | Gustavo Store')
+  const suffix = t('%s | The Store', '%s | The Store')
 
   const departments = [link('Fashion', 'Moda', '/fashion'), link('Home', 'Casa', '/home'), link('Grocery', 'Mercado', '/grocery'), link('Business Supplies', 'Para empresas', '/business-supplies')]
   // Header menu: every subcategory, with the department colour and one photo
@@ -37,7 +37,7 @@ module.exports.entries = (locale) => {
   }
 
   const navbar = section('Navbar', {
-    logo: { src: '/logo.svg', alt: 'Gustavo Store', link: { url: '/', title: t('Gustavo Store home', 'Página inicial da Gustavo Store') } },
+    logo: { src: '/logo.svg', alt: 'The Store', link: { url: '/', title: t('The Store home', 'Página inicial da The Store') } },
     searchInput: {
       sort: 'score_desc', placeholder: t('Search products and brands', 'Busque produtos e marcas'),
       submitButtonAriaLabel: t('Search', 'Buscar'), collapseSearchAriaLabel: t('Close search', 'Fechar busca'), loadingLabel: t('Loading…', 'Carregando…'),
@@ -72,7 +72,7 @@ module.exports.entries = (locale) => {
       { sectionTitle: t('Business Supplies', 'Para empresas'), items: [link('Office furniture', 'Móveis de escritório', '/business-supplies/office-furniture'), link('Hand tools', 'Ferramentas', '/business-supplies/hand-tools'), link('Safety & PPE', 'Segurança e EPI', '/business-supplies/safety---ppe'), link('Food service', 'Food service', '/business-supplies/food-service')] },
     ],
     footerSocial: { title: '', socialLinks: [] },
-    logo: { src: '/logo.svg', alt: 'Gustavo Store', link: { url: '/', title: t('Gustavo Store home', 'Página inicial da Gustavo Store') } },
+    logo: { src: '/logo.svg', alt: 'The Store', link: { url: '/', title: t('The Store home', 'Página inicial da The Store') } },
     copyrightInfo: t(
       'Demo store: products, brands and orders are fictional. Product photos: Amazon Berkeley Objects (CC BY 4.0) and DummyJSON.',
       'Loja de demonstração: produtos, marcas e pedidos são fictícios. Fotos: Amazon Berkeley Objects (CC BY 4.0) e DummyJSON.'
@@ -119,7 +119,7 @@ module.exports.entries = (locale) => {
       seo: {
         slug: '/', title: t('Fashion, home, grocery and business supplies', 'Moda, casa, mercado e suprimentos para empresas'), titleTemplate: suffix,
         description: t('One department store for fashion, home, grocery and business supplies.', 'Uma loja de departamentos com moda, casa, mercado e suprimentos para empresas.'),
-        organization: { name: 'Gustavo Store', url: 'https://gustavostore.vtex.app' },
+        organization: { name: 'The Store', url: 'https://gustavostore.vtex.app' },
       },
       sections: [
         section('StoreHero', {
@@ -158,7 +158,7 @@ module.exports.entries = (locale) => {
       ],
     },
     plp: { seo: { titleTemplate: suffix }, template: { value: '' }, productGallery, sections: [breadcrumb, gallery] },
-    search: { seo: { titleTemplate: t('%s | Search | Gustavo Store', '%s | Busca | Gustavo Store') }, productGallery, sections: [breadcrumb, gallery] },
+    search: { seo: { titleTemplate: t('%s | Search | The Store', '%s | Busca | The Store') }, productGallery, sections: [breadcrumb, gallery] },
     pdp: {
       template: { value: '' }, seo: { titleTemplate: suffix },
       sections: [
